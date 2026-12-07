@@ -1,0 +1,55 @@
+<section class="content">
+  <h2>Detall de l'exercici</h2>
+
+  @if (exercici) {
+    <nav aria-label="Pestanyes del detall">
+      <button
+        type="button"
+        [class.actiu]="pestanya === 'detall'"
+        (click)="canviarPestanya('detall')">
+        Detall
+      </button>
+
+      <button
+        type="button"
+        [class.actiu]="pestanya === 'places'"
+        (click)="canviarPestanya('places')">
+        Sèries
+      </button>
+
+      <button
+        type="button"
+        [class.actiu]="pestanya === 'data'"
+        (click)="canviarPestanya('data')">
+        Data
+      </button>
+    </nav>
+
+    <article class="project-card">
+      <h3>{{ exercici.nom }}</h3>
+
+      @if (pestanya === 'detall') {
+        <p>{{ exercici.descripcio }}</p>
+        <p><strong>Categoria:</strong> {{ exercici.categoria }}</p>
+        <p><strong>Nivell:</strong> {{ exercici.nivell }}</p>
+      }
+
+      @if (pestanya === 'places') {
+        <p><strong>Sèries:</strong> {{ exercici.series }}</p>
+        <p><strong>Categoria:</strong> {{ exercici.categoria }}</p>
+      }
+
+      @if (pestanya === 'data') {
+        <p><strong>Data:</strong> {{ exercici.data }}</p>
+
+        @if (exercici.destacat) {
+          <p>Exercici destacat</p>
+        }
+      }
+    </article>
+  } @else {
+    <p>No s'ha trobat l'exercici sol·licitat.</p>
+  }
+
+  <a routerLink="/exercicis">Tornar al catàleg</a>
+</section>

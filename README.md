@@ -137,3 +137,64 @@ La documentació addicional es troba a la carpeta `docs`:
 - `docs/models.md`: documentació dels models i adaptadors.
 - `docs/serveis.md`: documentació del servei i de la comunicació amb l'API.
 - `docs
+
+
+## EAC4 - Navegació i optimització
+
+### Comandes utilitzades
+
+Instal·lació de les dependències:
+
+npm install
+npm install @angular/cdk@^22
+
+Execució de la compilació de producció:
+
+npm run build
+
+### Mapa de rutes
+
+| Ruta | Component o secció | Funcionalitat |
+
+| /exercicis | Exercicis | Catàleg i filtres |
+| /exercicis/:id | DetallExercici | Detall parametritzat |
+| /estadistiques | Estadistiques | Càrrega diferida amb loadChildren |
+| /login | Login | Inici de sessió |
+| /zona-privada | ZonaPrivada | Zona protegida amb authGuard |
+| ** | Redirecció | Redirigeix a /exercicis |
+
+### Protecció de rutes
+
+La ruta /zona-privada està protegida mitjançant el guard funcional authGuard.
+
+El servei AuthService gestiona l'autenticació simulada amb signals i conserva l'estat de la sessió mitjançant localStorage.
+
+Quan un usuari no autenticat intenta accedir a la zona privada, és redirigit al formulari d'inici de sessió amb el paràmetre returnUrl.
+
+### Càrrega diferida i preloading
+
+La secció d'estadístiques utilitza loadChildren i disposa del seu propi fitxer de rutes:
+
+src/app/pages/estadistiques/estadistiques.routes.ts
+
+L'estratègia de precàrrega es configura a src/app/app.config.ts amb withPreloading.
+
+### Decisions de rendiment
+
+- S'ha declarat ChangeDetectionStrategy.OnPush als components ExerciciList i ExerciciCard.
+- S'ha incorporat Angular CDK per virtualitzar la llista d'exercicis mitjançant cdk-virtual-scroll-viewport i *cdkVirtualFor.
+- S'ha configurat una alçada fixa de 360 píxels per als elements virtualitzats.
+- S'ha separat el formulari de creació d'exercicis en un component standalone.
+- S'ha utilitzat @defer per carregar el formulari només quan l'usuari hi interactua.
+
+### Resultat de la compilació
+
+Última compilació registrada abans de l'ajust visual de les targetes:
+
+- Mida inicial: 403,63 kB.
+- Transferència inicial estimada: 103,08 kB.
+- Chunk exercici-formulari-component: 3,24 kB.
+- Chunk estadistiques-componen: 1,06 kB.
+- Chunk estadistiques-routes: 125 bytes.
+
+La compilació va finalitzar correctament.

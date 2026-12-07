@@ -1,0 +1,40 @@
+<section class="content">
+  <h2>Iniciar sessió</h2>
+
+  <p>Accedeix a la zona privada dels entrenaments.</p>
+
+  <form (ngSubmit)="iniciarSessio()">
+    <div>
+      <label for="email">Correu electrònic</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+      />
+    </div>
+
+    <div>
+      <label for="password">Contrasenya</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+      />
+    </div>
+
+    <button type="submit">Entrar</button>
+  </form>
+
+  @if (error) {
+    <p role="alert">{{ error }}</p>
+  }
+
+  <p>
+    <strong>Credencials de prova:</strong>
+    alumne@ioc.cat / forca123
+  </p>
+</section>

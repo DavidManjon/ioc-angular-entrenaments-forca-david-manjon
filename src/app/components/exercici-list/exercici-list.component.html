@@ -2,11 +2,15 @@
   @if (exercicis.length === 0) {
     <p>No s'han trobat exercicis.</p>
   } @else {
-    @for (exercici of exercicis; track exercici.id) {
+    <cdk-virtual-scroll-viewport
+      itemSize="360"
+      class="llista-virtual"
+    >
       <app-exercici-card
+        *cdkVirtualFor="let exercici of exercicis; trackBy: trackById"
         [exercici]="exercici"
         (seleccionat)="seleccionarExercici($event)"
       />
-    }
+    </cdk-virtual-scroll-viewport>
   }
 </div>

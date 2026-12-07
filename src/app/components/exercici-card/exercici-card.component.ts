@@ -1,5 +1,4 @@
-
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Exercici } from '../../models/exercici.model';
 import { CategoriaBadge } from '../categoria-badge/categoria-badge.component';
 
@@ -8,6 +7,7 @@ import { CategoriaBadge } from '../categoria-badge/categoria-badge.component';
   imports: [CategoriaBadge],
   templateUrl: './exercici-card.component.html',
   styleUrl: './exercici-card.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ExerciciCard {
 

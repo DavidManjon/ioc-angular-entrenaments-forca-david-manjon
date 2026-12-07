@@ -1,0 +1,17 @@
+<section class="content">
+  <h2>Estadístiques dels entrenaments</h2>
+
+  <p>
+    Consulta informació sobre les diferents modalitats
+    d'entrenament de força.
+  </p>
+
+  <div class="project-card">
+    @for (estadistica of estadistiques; track estadistica.titol) {
+      <article>
+        <h3>{{ estadistica.titol }}</h3>
+        <p>{{ estadistica.descripcio }}</p>
+      </article>
+    }
+  </div>
+</section>

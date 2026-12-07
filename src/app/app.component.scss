@@ -120,3 +120,37 @@ form {
     width: 100%;
   }
 }
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+
+  a {
+    padding: 10px 16px;
+    border-radius: 7px;
+    color: #1e3a8a;
+    text-decoration: none;
+    font-weight: 600;
+    background: #f1f5f9;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background: #dbeafe;
+    }
+
+    &.actiu {
+      background: #1e3a8a;
+      color: white;
+      outline: 2px solid #1e3a8a;
+      outline-offset: 2px;
+    }
+  }
+}
+
+[aria-label="Ubicació actual"] {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 16px;
+}
